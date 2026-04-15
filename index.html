@@ -257,11 +257,11 @@ nav {
 }
 
 .btn-primary {
-  background: var(--text-primary);
-  color: var(--white);
+  background: #9EE87A;
+  color: #1C1C1A;
   font-family: var(--sans);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 16px 36px;
@@ -269,8 +269,23 @@ nav {
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.2s, transform 0.18s, box-shadow 0.2s;
   display: inline-block;
+
+  /* 🔥 EFEITO NEON */
+  box-shadow: 
+    0 0 8px #9EE87A,
+    0 0 16px #9EE87A,
+    0 0 32px rgba(158,232,122,0.6);
+
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 
+    0 0 12px #9EE87A,
+    0 0 24px #9EE87A,
+    0 0 48px rgba(158,232,122,0.9);
 }
 
 .btn-primary:hover {
@@ -876,7 +891,88 @@ footer {
 .hero-price    { animation: fadeUp 0.6s ease 0.5s both; }
 .hero-actions  { animation: fadeUp 0.6s ease 0.6s both; }
 .product-bottle { animation: fadeUp 0.8s ease 0.2s both, float 4s ease-in-out 1s infinite; }
+
+.payment-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 8px;
+  background: #ffffff;
+}
+
+.payment-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.payment-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.payment-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.payment-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 50px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  overflow: hidden;
+}
+
+.payment-card img {
+  width: 50px;
+  height: auto;
+  display: block;
+}
+
+.payment-card:hover {
+  transform: translateY(-3px) scale(1.07);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-color: #ffffff;
+}
+
+.payment-label {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 400px) {
+  .payment-card {
+    width: 62px;
+    height: 42px;
+  }
+
+  .payment-card img {
+    width: 42px;
+  }
+}
+    
+  </style>
+
+
 </style>
+
 </head>
 <body>
 
@@ -935,13 +1031,14 @@ footer {
     <div class="hero-badges">
       <span class="badge badge-green">25% OFF</span>
       <span class="badge badge-outline">✓ Free Shipping</span>
+      <span class="badge badge-outline">WELCOME5</span>
     </div>
     <h1 class="hero-title">Retinal Shot<br><em>Tightening</em><br>Booster</h1>
     <p class="hero-sub">Firmer, smoother and more radiant skin with advanced retinal technology — visibly transformative from the first weeks.</p>
     <div class="hero-price">
-      <span class="price-new">£48.75</span>
-      <span class="price-old">£65.00</span>
-      <span class="price-save">Save £16.25</span>
+      <span class="price-new">£19.35</span>
+      <span class="price-old">£26.99</span>
+      <span class="price-save">Save £7.64</span>
     </div>
     <div class="hero-actions">
       <a href="#cta" class="btn-primary btn-green">Shop Now</a>
@@ -1169,6 +1266,59 @@ footer {
     <p class="final-micro">No subscription required · Ships within 1–3 business days · Easy returns</p>
   </div>
 </section>
+<div style="text-align:center; padding: 30px 20px; background:#fff;">
+  <p style="font-size:12px; color:#6B6860; margin-bottom:12px;">
+    Accepted Payment Methods
+  </p>
+
+  <section class="payment-section" aria-label="Métodos de pagamento aceitos">
+  <p class="payment-title">Accepted Payments</p>
+
+  <div class="payment-icons">
+    <div class="payment-item">
+      <div class="payment-card">
+        <img src="https://cdn.jsdelivr.net/npm/payment-icons@1.1.0/min/flat/visa.svg" alt="Visa" loading="lazy" />
+      </div>
+      <span class="payment-label">Visa</span>
+    </div>
+
+    <div class="payment-item">
+      <div class="payment-card">
+        <img src="https://cdn.jsdelivr.net/npm/payment-icons@1.1.0/min/flat/mastercard.svg" alt="Mastercard" loading="lazy" />
+      </div>
+      <span class="payment-label">Mastercard</span>
+    </div>
+
+    <div class="payment-item">
+      <div class="payment-card">
+        <img src="https://cdn.jsdelivr.net/npm/payment-icons@1.1.0/min/flat/amex.svg" alt="American Express" loading="lazy" />
+      </div>
+      <span class="payment-label">Amex</span>
+    </div>
+
+    <div class="payment-item">
+      <div class="payment-card">
+        <img src="https://cdn.jsdelivr.net/npm/payment-icons@1.1.0/min/flat/jcb.svg" alt="JCB" loading="lazy" />
+      </div>
+      <span class="payment-label">JCB</span>
+    </div>
+
+    <div class="payment-item">
+      <div class="payment-card">
+        <img src="https://cdn.jsdelivr.net/npm/payment-icons@1.1.0/min/flat/discover.svg" alt="Discover" loading="lazy" />
+      </div>
+      <span class="payment-label">Discover</span>
+    </div>
+
+    <div class="payment-item">
+      <div class="payment-card">
+        <img src="https://cdn.jsdelivr.net/npm/payment-icons@1.1.0/min/flat/diners.svg" alt="Diners Club" loading="lazy" />
+      </div>
+      <span class="payment-label">Diners Club</span>
+    </div>
+  </div>
+</section>
+
 
 <!-- FOOTER -->
 <footer>
